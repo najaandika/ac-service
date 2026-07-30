@@ -1,0 +1,68 @@
+﻿---
+import Header from '../components/Header.jsx';
+import '../styles/global.css';
+import { business } from '../data/site.js';
+
+const { title = business.name, description = business.description } = Astro.props;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'LocalBusiness',
+      name: business.name,
+      description: business.description,
+      telephone: business.phone,
+      email: business.email,
+      address: business.location,
+      priceRange: 'Rp 75.000 - Rp 500.000',
+      areaServed: business.location,
+      openingHours: 'Mo-Su 08:00-21:00',
+    })}></script>
+  </head>
+  <body>
+    <Header client:load />
+    <main>
+      <slot />
+    </main>
+    <footer class="mt-8 border-t border-slate-200 bg-white">
+      <div class="section-shell grid gap-8 py-10 md:grid-cols-[1.2fr_0.8fr_1fr]">
+        <div>
+          <div class="flex items-center gap-3">
+            <img src="/images/logo.png" alt={business.name} class="h-12 w-12 rounded-2xl object-contain ring-1 ring-slate-200" />
+            <div>
+              <p class="text-sm font-extrabold text-slate-950">{business.name}</p>
+              <p class="text-xs font-semibold text-slate-500">{business.location}</p>
+            </div>
+          </div>
+          <p class="mt-4 max-w-md text-sm font-medium leading-7 text-slate-600">{business.tagline}</p>
+        </div>
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-slate-400">Navigasi</p>
+          <div class="mt-4 grid grid-cols-2 gap-2 text-sm font-bold text-slate-700 md:grid-cols-1">
+            <a href="/layanan">Layanan</a>
+            <a href="/harga">Harga</a>
+            <a href="/galeri">Galeri</a>
+            <a href="/booking">Booking</a>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-slate-400">Kontak</p>
+          <div class="mt-4 grid gap-2 text-sm font-bold text-slate-700">
+            <a href={`https://wa.me/${business.whatsapp}`}>{business.phone}</a>
+            <p>{business.hours}</p>
+            <p>{business.warranty}</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-slate-200 py-5 text-center text-xs font-semibold text-slate-500">
+        &copy; {new Date().getFullYear()} {business.name}. Service elektronik rumah tangga.
+      </div>
+    </footer>
+  </body>
+</html>

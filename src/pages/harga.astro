@@ -1,0 +1,23 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { business, prices } from '../data/site.js';
+---
+<BaseLayout title={`Harga - ${business.name}`} description="Estimasi harga service elektronik Tunggal Jaya Tehnik.">
+  <section class="section-shell py-14 md:py-18">
+    <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+      <div>
+        <div class="kicker">Harga</div>
+        <h1 class="mt-5 text-5xl font-black tracking-tight text-slate-950">Estimasi awal yang mudah dibaca.</h1>
+        <p class="mt-5 text-lg font-medium leading-8 text-slate-600">Harga final mengikuti kondisi unit, lokasi, akses pengerjaan, dan kebutuhan sparepart. Estimasi disampaikan sebelum pekerjaan dimulai.</p>
+      </div>
+      <div class="overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-sm">
+        {prices.map(([name, price]) => (
+          <div class="flex items-center justify-between gap-4 border-b border-slate-100 px-5 py-5 last:border-b-0">
+            <span class="font-black text-slate-800">{name}</span>
+            <span class="shrink-0 font-black text-slate-950">{price}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
