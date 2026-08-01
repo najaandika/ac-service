@@ -1,4 +1,4 @@
-﻿---
+---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { business, prices } from '../data/site.js';
 ---
@@ -7,8 +7,8 @@ import { business, prices } from '../data/site.js';
     <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
       <div>
         <div class="kicker">Harga</div>
-        <h1 class="mt-5 text-5xl font-black tracking-tight text-slate-950">Estimasi awal yang mudah dibaca.</h1>
-        <p class="mt-5 text-lg font-medium leading-8 text-slate-600">Harga final mengikuti kondisi unit, lokasi, akses pengerjaan, dan kebutuhan sparepart. Estimasi disampaikan sebelum pekerjaan dimulai.</p>
+        <h1 class="mt-5 text-5xl font-black tracking-tight text-slate-950">Estimasi biaya yang mudah dipahami.</h1>
+        <p class="mt-5 text-lg font-medium leading-8 text-slate-600">Harga final mengikuti kondisi unit, lokasi, akses pengerjaan, dan kebutuhan suku cadang. Estimasi disampaikan sebelum pekerjaan dimulai.</p>
       </div>
       <div class="overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-sm">
         {prices.map(([name, price]) => (

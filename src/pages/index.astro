@@ -1,178 +1,204 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BookingCard from '../components/BookingCard.jsx';
+import BookingCard from '../components/BookingCard.astro';
 import { business, gallery, prices, services, testimonials, trustItems, workSteps } from '../data/site.js';
+
+const serviceImages = [
+  '/images/service-ac.jpg',
+  '/images/electric-check.jpg',
+  '/images/technician-tools.jpg',
+  '/images/installation.jpg',
+  '/images/pump-service.jpg',
+  '/images/electronics-repair.jpg',
+];
+
+const stats = [
+  ['120+', 'Pekerjaan selesai'],
+  ['24/7', 'Order via WhatsApp'],
+  ['98%', 'Pelanggan puas'],
+];
+
+const processCards = [
+  ['Diagnosis jelas', 'Keluhan dicek lebih dulu supaya estimasi lebih masuk akal.'],
+  ['Pengerjaan rapi', 'Area kerja dirapikan setelah pengecekan dan service selesai.'],
+  ['Saran praktis', 'Rekomendasi perbaikan dijelaskan tanpa memaksa ganti unit.'],
+];
 ---
 <BaseLayout title={`${business.name} - Jasa Service AC & Elektronik`} description={business.description}>
-  <section class="relative overflow-hidden bg-[#f8fafc]">
-    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
-    <div class="pointer-events-none absolute -right-20 top-10 h-[28rem] w-[28rem] rounded-full bg-teal-100/55 blur-3xl"></div>
-    <div class="pointer-events-none absolute left-10 top-32 h-56 w-56 rounded-full bg-amber-100/45 blur-3xl"></div>
-
-    <div class="section-shell grid items-center gap-12 py-14 lg:min-h-[calc(100vh-72px)] lg:grid-cols-[1.08fr_0.92fr] lg:py-16">
-      <div class="relative z-10">
-        <div class="eyebrow">Tunggal Jaya Tehnik</div>
-        <h1 class="mt-6 max-w-[760px] text-[clamp(2.75rem,4.8vw,4.85rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-slate-950">Service rumah tangga yang datang dengan jelas.</h1>
-        <p class="mt-6 max-w-2xl text-lg font-medium leading-8 text-slate-600">{business.description}</p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="/booking" class="btn-primary">Order Sekarang</a>
-          <a href="/layanan" class="btn-secondary">Lihat layanan</a>
-        </div>
-
-        <div class="mt-10 grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
-          <div class="rounded-2xl border border-slate-200 bg-white/76 p-4">
-            <p class="text-[11px] font-extrabold uppercase tracking-[0.13em] text-slate-400">Area</p>
-            <p class="mt-1 text-sm font-bold text-slate-950">{business.location}</p>
-          </div>
-          <div class="rounded-2xl border border-slate-200 bg-white/76 p-4">
-            <p class="text-[11px] font-extrabold uppercase tracking-[0.13em] text-slate-400">Garansi</p>
-            <p class="mt-1 text-sm font-bold text-slate-950">30 hari</p>
-          </div>
-          <div class="rounded-2xl border border-slate-200 bg-white/76 p-4">
-            <p class="text-[11px] font-extrabold uppercase tracking-[0.13em] text-slate-400">Rating</p>
-            <p class="mt-1 text-sm font-bold text-slate-950">5.0 Google Maps</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="relative z-10 lg:-mt-6">`r`n        <div class="premium-card rounded-[2rem] p-3">
-          <div class="relative overflow-hidden rounded-[1.55rem] bg-slate-950">
-            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1300&q=82" alt="Teknisi melakukan pengecekan unit" class="h-[26rem] w-full object-cover opacity-92 lg:h-[28rem]" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/88 via-slate-950/25 to-transparent p-6 text-white">
-              <p class="text-[11px] font-extrabold uppercase tracking-[0.15em] text-teal-200">Teknisi berpengalaman</p>
-              <h2 class="mt-2 max-w-sm text-2xl font-bold tracking-tight">Pengecekan dulu, estimasi dulu, baru pengerjaan.</h2>
-            </div>
-          </div>
-          <div class="grid gap-3 pt-3 sm:grid-cols-3">
-            <div class="rounded-2xl bg-slate-50 p-4">
-              <p class="text-[11px] font-extrabold uppercase tracking-[0.13em] text-slate-400">Respon</p>
-              <p class="mt-1 text-lg font-bold text-slate-950">2-4 jam</p>
-            </div>
-            <div class="rounded-2xl bg-teal-50 p-4">
-              <p class="text-[11px] font-extrabold uppercase tracking-[0.13em] text-teal-700">Jaminan</p>
-              <p class="mt-1 text-lg font-bold text-teal-950">Garansi</p>
-            </div>
-            <div class="rounded-2xl bg-amber-50 p-4">
-              <p class="text-[11px] font-extrabold uppercase tracking-[0.13em] text-amber-700">Biaya</p>
-              <p class="mt-1 text-lg font-bold text-amber-950">Transparan</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-shell section-y">
-    <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-      <div>
-        <div class="eyebrow">Layanan</div>
-        <h2 class="section-title mt-4 max-w-2xl">Perbaikan elektronik rumah, tanpa bahasa teknis yang membingungkan.</h2>
-      </div>
-      <a href="/layanan" class="hidden text-sm font-bold text-teal-700 md:inline-flex">Semua layanan</a>
-    </div>
-    <div class="service-grid mt-9">
-      {services.map((service) => (
-        <article class="premium-card rounded-[1.5rem] p-5 transition hover:-translate-y-1 hover:border-teal-200 hover:shadow-xl hover:shadow-slate-950/8">
-          <p class="text-[11px] font-extrabold uppercase tracking-[0.13em] text-teal-700">{service.price}</p>
-          <h3 class="mt-4 text-xl font-bold tracking-tight text-slate-950">{service.title}</h3>
-          <p class="mt-3 text-sm font-medium leading-7 text-slate-600">{service.description}</p>
-          <div class="mt-5 flex flex-wrap gap-2">
-            {service.tags.map((tag) => <span class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-500">{tag}</span>)}
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="border-y border-slate-200 bg-white section-y">
+  <section class="notion-grid bg-[#d8edf9] px-4 pb-16 pt-28 sm:pt-32 lg:pb-20 lg:pt-36">
     <div class="section-shell">
-      <div class="grid gap-4 md:grid-cols-4">
-        {trustItems.map(([title, text]) => (
-          <div class="rounded-[1.5rem] bg-slate-50 p-5 ring-1 ring-slate-200/80">
-            <h3 class="text-lg font-bold tracking-tight text-slate-950">{title}</h3>
-            <p class="mt-2 text-sm font-medium leading-6 text-slate-600">{text}</p>
+      <div data-reveal class="focus-glow relative overflow-hidden rounded-[2rem] bg-[#fbfcfd] shadow-[0_24px_80px_rgba(15,23,42,0.07)] ring-1 ring-white/90">
+        <div class="grid min-h-[660px] lg:grid-cols-[0.95fr_1.05fr]">
+          <div class="relative z-10 flex flex-col justify-end bg-[#fbfcfd] px-6 pb-8 pt-14 sm:px-10 lg:px-12 lg:pb-12">
+            <div class="inline-flex w-fit items-center gap-2 rounded-full bg-yellow-300 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-slate-950">
+              Service panggilan
+            </div>
+            <h1 class="mt-5 max-w-2xl text-[clamp(3rem,6.7vw,6.7rem)] font-black leading-[0.9] tracking-[-0.055em] text-slate-950">
+              Teknisi datang, prosesnya jelas.
+            </h1>
+            <p class="mt-6 max-w-xl text-base font-semibold leading-8 text-slate-600 sm:text-lg">
+              {business.description} Kirim keluhan, pilih jadwal, lalu admin bantu cek estimasi sebelum teknisi berangkat.
+            </p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href="/booking" class="inline-flex min-h-12 items-center justify-center rounded-full bg-blue-600 px-6 text-sm font-black text-white shadow-xl shadow-blue-900/18 transition hover:-translate-y-0.5 hover:bg-blue-700">
+                Order Sekarang
+              </a>
+              <a href={`https://wa.me/${business.whatsapp}`} class="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-200 bg-white px-6 text-sm font-black text-slate-950 transition hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50">
+                WhatsApp cepat
+              </a>
+            </div>
           </div>
+
+          <div class="relative min-h-[420px] overflow-hidden lg:min-h-full">
+            <img src="/images/service-ac.jpg" alt="Teknisi melakukan pengecekan unit elektronik" width="1200" height="900" fetchpriority="high" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/28 via-slate-950/5 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/85 bg-white/92 px-4 py-3 shadow-xl shadow-slate-950/18 backdrop-blur-xl md:left-auto md:w-[22rem]">
+              <div class="flex items-center gap-3">
+                <div class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
+                  <svg viewBox="0 0 48 48" class="h-6 w-6" aria-hidden="true">
+                    <path fill="#4285F4" d="M44.5 20H24v8.5h11.7C34.6 34 30 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.2 0 6.1 1.1 8.4 3.3l6-6C34.6 5 29.6 3 24 3 12.4 3 3 12.4 3 24s9.4 21 21 21c10.5 0 20-7.6 20-21 0-1.4-.2-2.7-.5-4Z" />
+                    <path fill="#34A853" d="M6.2 14.1l7 5.1C15 14.4 19.2 11 24 11c3.2 0 6.1 1.1 8.4 3.3l6-6C34.6 5 29.6 3 24 3 16.1 3 9.2 7.5 6.2 14.1Z" />
+                    <path fill="#FBBC05" d="M24 45c5.5 0 10.2-1.8 13.6-4.9l-6.5-5.1C29.3 36.3 27 37 24 37c-5.9 0-10.8-4-12.5-9.4l-7.1 5.5C7.4 40.1 14.5 45 24 45Z" />
+                    <path fill="#EA4335" d="M11.5 27.6A13 13 0 0 1 11 24c0-1.2.2-2.5.5-3.6l-7.1-5.5A21 21 0 0 0 3 24c0 3.2.7 6.3 2.1 9.1l6.4-5.5Z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 leading-none">
+                    <span class="text-base font-black text-slate-950">5.0</span>
+                    <span class="text-sm font-black tracking-[0.04em] text-amber-400" aria-label="Rating 5 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  </div>
+                  <p class="mt-1 text-xs font-bold leading-5 text-slate-500">Berdasarkan review Google Maps</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f3f1e8] px-4 py-16 lg:py-20">
+    <div data-reveal class="section-shell focus-glow overflow-hidden rounded-[1.75rem] bg-[#132947] p-6 text-white shadow-2xl shadow-slate-950/12 sm:p-8 lg:p-10">
+      <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+        <div class="relative min-h-[280px] overflow-hidden rounded-[1.35rem] bg-slate-800">
+          <img src="/images/technician-tools.jpg" alt="Teknisi service elektronik" width="1200" height="900" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#132947]/80 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 rounded-full bg-white px-4 py-2 text-xs font-black text-slate-950">Garansi 30 hari</div>
+        </div>
+        <div>
+          <p class="text-[11px] font-black uppercase tracking-[0.16em] text-yellow-300">Pengalaman teknisi lokal</p>
+          <h2 class="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-[-0.035em] sm:text-5xl">Pengerjaan rapi, respon cepat, dan estimasi biaya yang jelas.</h2>
+          <div class="mt-10 grid gap-6 sm:grid-cols-3">
+            {stats.map(([value, label]) => (
+              <div>
+                <p class="text-4xl font-black tracking-tight">{value}</p>
+                <p class="mt-2 text-xs font-bold uppercase tracking-[0.12em] text-blue-100/75">{label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f3f1e8] px-4 py-16 lg:py-20">
+    <div data-reveal class="section-shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+      <div>
+        <div class="eyebrow">Cara kerja</div>
+        <h2 class="section-title mt-5 max-w-xl">Alur service sederhana, rapi, dan mudah dipantau.</h2>
+        <p class="section-copy mt-5">Setiap order diarahkan lewat WhatsApp agar komunikasi tetap rapi. Detail masalah, area, dan jadwal dikirim dalam format yang mudah dicek admin.</p>
+      </div>
+      <div class="grid gap-5 lg:pl-8">
+        {processCards.map(([title, text], index) => (
+          <article data-reveal class={`premium-lift rounded-[1.25rem] bg-white p-6 shadow-xl shadow-slate-900/8 ring-1 ring-slate-200 ${index === 1 ? 'lg:translate-x-10' : index === 2 ? 'lg:translate-x-20' : ''}`}>
+            <div class="grid h-9 w-9 place-items-center rounded-xl bg-yellow-300 text-sm font-black text-slate-950">{index + 1}</div>
+            <h3 class="mt-5 text-xl font-black tracking-[-0.02em] text-slate-950">{title}</h3>
+            <p class="mt-2 text-sm font-semibold leading-7 text-slate-600">{text}</p>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section-shell section-y grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-    <div>
-      <div class="eyebrow">Cara order</div>
-      <h2 class="section-title mt-4 max-w-xl">Singkat, jelas, dan tetap dikonfirmasi manusia.</h2>
-      <p class="section-copy mt-4">Pelanggan cukup kirim masalah dan lokasi. Admin mengonfirmasi estimasi sebelum teknisi berangkat.</p>
-    </div>
-    <div class="grid gap-3">
-      {workSteps.map((step, index) => (
-        <div class="premium-card flex items-center gap-4 rounded-[1.35rem] p-4">
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-950 text-xs font-bold text-white">{index + 1}</span>
-          <h3 class="text-base font-bold text-slate-950">{step}</h3>
-        </div>
-      ))}
+  <section class="notion-grid bg-[#d9e7f5] px-4 py-16 lg:py-20">
+    <div class="section-shell">
+      <div class="mx-auto max-w-2xl text-center">
+        <div class="eyebrow mx-auto">Layanan utama</div>
+        <h2 class="section-title mt-5">Layanan AC dan elektronik rumah.</h2>
+      </div>
+      <div class="mx-auto mt-12 grid max-w-4xl gap-5">
+        {services.slice(0, 5).map((service, index) => (
+          <article data-reveal class="premium-lift grid overflow-hidden rounded-[1.35rem] bg-[#f7f4ea] shadow-sm ring-1 ring-slate-200 md:grid-cols-[0.82fr_1fr]">
+            <img src={serviceImages[index]} alt={service.title} width="900" height="700" loading="lazy" decoding="async" class="h-64 w-full object-cover md:h-full" />
+            <div class="flex min-h-64 flex-col justify-center p-6 sm:p-8">
+              <p class="text-[11px] font-black uppercase tracking-[0.14em] text-blue-600">{service.price}</p>
+              <h3 class="mt-3 text-2xl font-black tracking-[-0.025em] text-slate-950">{service.title}</h3>
+              <p class="mt-3 text-sm font-semibold leading-7 text-slate-600">{service.description}</p>
+              <a href="/layanan" class="mt-6 inline-flex w-fit rounded-full bg-blue-600 px-4 py-2 text-xs font-black text-white transition hover:bg-blue-700">Lihat detail</a>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="bg-white section-y">
-    <div class="section-shell grid gap-12 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+  <section class="bg-[#f3f1e8] px-4 py-16 lg:py-20">
+    <div data-reveal class="section-shell grid gap-10 lg:grid-cols-[1fr_0.95fr] lg:items-center">
       <div>
-        <div class="eyebrow">Estimasi harga</div>
-        <h2 class="section-title mt-4 max-w-2xl">Harga awal terlihat sebelum teknisi datang.</h2>
-        <p class="section-copy mt-4">Harga final mengikuti kondisi unit, lokasi, akses pengerjaan, dan kebutuhan sparepart.</p>
-        <div class="mt-7 overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-sm">
+        <div class="eyebrow">Estimasi</div>
+        <h2 class="section-title mt-5 max-w-2xl">Estimasi awal jelas sebelum pengerjaan.</h2>
+        <div class="mt-8 overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-sm">
           {prices.slice(0, 6).map(([name, price]) => (
             <div class="flex items-center justify-between gap-4 border-b border-slate-100 px-5 py-4 last:border-b-0">
-              <span class="text-sm font-bold text-slate-700">{name}</span>
-              <span class="shrink-0 text-sm font-extrabold text-slate-950">{price}</span>
+              <span class="text-sm font-black text-slate-700">{name}</span>
+              <span class="shrink-0 text-sm font-black text-slate-950">{price}</span>
             </div>
           ))}
         </div>
       </div>
-      <BookingCard client:load compact />
+      <BookingCard compact />
     </div>
   </section>
 
-  <section class="section-shell section-y">
-    <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-      <div>
-        <div class="eyebrow">Hasil kerja</div>
-        <h2 class="section-title mt-4 max-w-2xl">Dokumentasi pekerjaan yang mudah dipercaya.</h2>
-      </div>
-      <a href="/galeri" class="hidden text-sm font-bold text-teal-700 md:inline-flex">Lihat galeri</a>
-    </div>
-    <div class="mt-9 grid gap-4 md:grid-cols-3">
-      {gallery.map((item) => (
-        <article class="premium-card overflow-hidden rounded-[1.5rem] transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-950/8">
-          <img src={item.image} alt={item.title} class="h-64 w-full object-cover" />
-          <div class="p-5"><h3 class="font-bold tracking-tight text-slate-950">{item.title}</h3><p class="mt-2 text-sm font-medium leading-6 text-slate-600">{item.text}</p></div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="border-y border-slate-200 bg-white section-y">
+  <section class="bg-[#132947] px-4 py-16 text-white lg:py-20">
     <div class="section-shell">
-      <div class="eyebrow">Testimoni</div>
-      <h2 class="section-title mt-4 max-w-2xl">Review asli dari pelanggan.</h2>
-      <div class="mt-9 grid gap-4 md:grid-cols-3">
+      <div class="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+        <div>
+          <p class="text-[11px] font-black uppercase tracking-[0.16em] text-yellow-300">Testimoni</p>
+          <h2 class="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-[-0.035em] sm:text-5xl">Dipercaya untuk pekerjaan yang rapi dan jelas.</h2>
+        </div>
+        <p class="max-w-lg text-sm font-semibold leading-7 text-blue-100/75">Review pelanggan memberi gambaran singkat: teknisi ramah, harga masuk akal, dan pengerjaan bisa dipercaya.</p>
+      </div>
+      <div class="mt-10 grid gap-4 md:grid-cols-3">
         {testimonials.map((item) => (
-          <figure class="premium-card rounded-[1.5rem] p-5">
-            <div class="mb-4 text-sm font-bold text-amber-500">★★★★★</div>
-            <blockquote class="text-sm font-medium leading-7 text-slate-600">“{item.quote}”</blockquote>
-            <figcaption class="mt-5 font-bold text-slate-950">{item.name}<span class="block text-xs font-semibold text-slate-400">{item.role}</span></figcaption>
+          <figure data-reveal class="premium-lift rounded-[1.25rem] bg-white/10 p-5 ring-1 ring-white/10">
+            <blockquote class="text-sm font-semibold leading-7 text-white/82">"{item.quote}"</blockquote>
+            <figcaption class="mt-5 font-black text-white">{item.name}<span class="block text-xs font-semibold text-blue-100/60">{item.role}</span></figcaption>
           </figure>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section-shell section-y">
-    <div class="rounded-[2rem] bg-[#101828] p-7 text-white sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-8">
-      <div>
-        <p class="text-[11px] font-extrabold uppercase tracking-[0.15em] text-teal-300">Butuh service elektronik?</p>
-        <h2 class="mt-3 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Kirim detail masalahnya. Kami bantu cek estimasi dan jadwal.</h2>
+  <section class="bg-[#f3f1e8] px-4 py-16 lg:py-20">
+    <div data-reveal class="section-shell focus-glow overflow-hidden rounded-[1.75rem] bg-[#132947] text-white shadow-2xl shadow-slate-950/14 ring-1 ring-slate-900/10 lg:grid lg:grid-cols-[1.02fr_0.98fr]">
+      <div class="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+        <p class="text-[11px] font-black uppercase tracking-[0.16em] text-yellow-300">Butuh teknisi elektronik?</p>
+        <h2 class="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] sm:text-5xl">Kirim detail masalahnya. Kami bantu cek estimasi dan jadwal.</h2>
+        <p class="mt-5 max-w-xl text-sm font-semibold leading-7 text-blue-100/78">Admin membantu mencatat keluhan lewat WhatsApp, lalu teknisi datang setelah estimasi dan jadwal dikonfirmasi.</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/booking" class="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-black text-slate-950 transition hover:-translate-y-0.5 hover:bg-blue-50">Order Sekarang</a>
+          <a href={`https://wa.me/${business.whatsapp}`} class="inline-flex min-h-12 items-center justify-center rounded-full border border-white/18 bg-white/8 px-6 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-white/14">WhatsApp</a>
+        </div>
       </div>
-      <a href="/booking" class="btn-light mt-6 lg:mt-0">Order Sekarang</a>
+      <div class="relative min-h-[300px] overflow-hidden lg:min-h-[420px]">
+        <img src="/images/technician-tools.jpg" alt="Teknisi menyiapkan peralatan service" width="1200" height="900" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#132947]/75 via-[#132947]/18 to-transparent lg:bg-gradient-to-r"></div>
+        <div class="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/92 p-4 text-slate-950 shadow-xl shadow-slate-950/18 backdrop-blur sm:left-6 sm:right-auto sm:w-80">
+          <p class="text-[10px] font-black uppercase tracking-[0.14em] text-blue-700">Respon cepat</p>
+          <p class="mt-2 text-sm font-bold leading-6 text-slate-700">{business.response}. Estimasi biaya dikirim sebelum pengerjaan.</p>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>

@@ -1,5 +1,5 @@
-﻿---
-import Header from '../components/Header.jsx';
+---
+import Header from '../components/Header.astro';
 import '../styles/global.css';
 import { business } from '../data/site.js';
 
@@ -11,6 +11,10 @@ const { title = business.name, description = business.description } = Astro.prop
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800;900&display=swap" /></noscript>
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
@@ -26,15 +30,15 @@ const { title = business.name, description = business.description } = Astro.prop
     })}></script>
   </head>
   <body>
-    <Header client:load />
+    <Header />
     <main>
       <slot />
     </main>
-    <footer class="mt-8 border-t border-slate-200 bg-white">
+    <footer class="bg-white">
       <div class="section-shell grid gap-8 py-10 md:grid-cols-[1.2fr_0.8fr_1fr]">
         <div>
           <div class="flex items-center gap-3">
-            <img src="/images/logo.png" alt={business.name} class="h-12 w-12 rounded-2xl object-contain ring-1 ring-slate-200" />
+            <img src="/images/logo-96.png" alt="" aria-hidden="true" width="96" height="96" class="h-12 w-12 rounded-2xl object-contain ring-1 ring-slate-200" />
             <div>
               <p class="text-sm font-extrabold text-slate-950">{business.name}</p>
               <p class="text-xs font-semibold text-slate-500">{business.location}</p>
@@ -43,7 +47,7 @@ const { title = business.name, description = business.description } = Astro.prop
           <p class="mt-4 max-w-md text-sm font-medium leading-7 text-slate-600">{business.tagline}</p>
         </div>
         <div>
-          <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-slate-400">Navigasi</p>
+          <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-slate-600">Navigasi</p>
           <div class="mt-4 grid grid-cols-2 gap-2 text-sm font-bold text-slate-700 md:grid-cols-1">
             <a href="/layanan">Layanan</a>
             <a href="/harga">Harga</a>
@@ -52,7 +56,7 @@ const { title = business.name, description = business.description } = Astro.prop
           </div>
         </div>
         <div>
-          <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-slate-400">Kontak</p>
+          <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-slate-600">Kontak</p>
           <div class="mt-4 grid gap-2 text-sm font-bold text-slate-700">
             <a href={`https://wa.me/${business.whatsapp}`}>{business.phone}</a>
             <p>{business.hours}</p>
@@ -64,5 +68,66 @@ const { title = business.name, description = business.description } = Astro.prop
         &copy; {new Date().getFullYear()} {business.name}. Service elektronik rumah tangga.
       </div>
     </footer>
+    <a
+      href={`https://wa.me/${business.whatsapp}`}
+      data-floating-whatsapp
+      class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-40 inline-flex translate-y-4 items-center gap-2 rounded-full border border-white/70 bg-white/88 px-3.5 py-3 text-sm font-black text-slate-950 opacity-0 shadow-2xl shadow-slate-950/14 ring-1 ring-slate-200/80 backdrop-blur-2xl transition duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 sm:bottom-6 sm:right-6 sm:px-4"
+      aria-label="Chat WhatsApp Tunggal Jaya Tehnik"
+    >
+      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-emerald-900/18">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true">
+          <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0 11.9 11.9 0 0 0 1.8 17.9L0 24l6.3-1.7A11.9 11.9 0 0 0 24 12.1a11.8 11.8 0 0 0-3.5-8.6Zm-8.4 18.4c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 0 1 12.1 2a10 10 0 0 1 0 19.9Zm5.5-7.4c-.3-.1-1.8-.9-2.1-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5L9.2 6.8c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 5 4.4.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.2-.2-.5-.4Z" />
+        </svg>
+      </span>
+      <span class="hidden sm:block">Chat WhatsApp</span>
+    </a>
+    <script>
+      const drawer = document.querySelector('[data-menu-drawer]');
+      const openButton = document.querySelector('[data-menu-open]');
+      const closeMenu = () => {
+        drawer?.classList.add('hidden');
+        document.body.style.overflow = '';
+        openButton?.setAttribute('aria-expanded', 'false');
+      };
+      const openMenu = () => {
+        drawer?.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        openButton?.setAttribute('aria-expanded', 'true');
+      };
+      openButton?.addEventListener('click', openMenu);
+      document.querySelector('[data-menu-close]')?.addEventListener('click', closeMenu);
+      document.querySelectorAll('[data-menu-link]').forEach((link) => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeMenu();
+      });
+
+
+      const floatingWhatsapp = document.querySelector('[data-floating-whatsapp]');
+      const syncFloatingWhatsapp = () => {
+        const visible = window.scrollY > 360;
+        floatingWhatsapp?.classList.toggle('translate-y-4', !visible);
+        floatingWhatsapp?.classList.toggle('opacity-0', !visible);
+        floatingWhatsapp?.classList.toggle('pointer-events-none', !visible);
+      };
+      syncFloatingWhatsapp();
+      window.addEventListener('scroll', syncFloatingWhatsapp, { passive: true });
+      const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      }
+    </script>
   </body>
 </html>
+
+
+

@@ -1,15 +1,15 @@
-﻿export const business = {
+export const business = {
   name: 'Tunggal Jaya Tehnik',
   shortName: 'TJT Service',
-  tagline: 'Jasa service AC, mesin cuci, kulkas, water heater, pompa air, dan elektronik rumah tangga.',
-  description: 'Teknisi berpengalaman, harga transparan, garansi layanan 30 hari, dan respon cepat untuk kebutuhan service elektronik rumah tangga.',
+  tagline: 'Jasa service AC, mesin cuci, kulkas, water heater, pompa air, dan perangkat elektronik rumah tangga.',
+  description: 'Teknisi berpengalaman, estimasi jelas, garansi layanan 30 hari, dan respon cepat untuk kebutuhan service elektronik rumah tangga.',
   phone: '0813-8905-1455',
   whatsapp: '6281389051455',
   email: 'admin@acservice.com',
   location: 'Sidoarjo dan sekitarnya',
   hours: 'Setiap hari, 08.00 - 21.00',
   warranty: 'Garansi layanan 30 hari',
-  response: 'Teknisi datang 2-4 jam setelah konfirmasi',
+  response: 'Teknisi datang 2-4 jam setelah jadwal dikonfirmasi',
 };
 
 export const navItems = [
@@ -23,13 +23,13 @@ export const navItems = [
 export const services = [
   {
     title: 'Service AC',
-    description: 'Cuci AC, pengecekan AC tidak dingin, isi freon, bocor air, dan perawatan berkala.',
+    description: 'Cuci AC, pengecekan AC tidak dingin, tambah freon, kebocoran air, dan perawatan berkala.',
     price: 'Mulai Rp 75.000',
     tags: ['Cuci AC', 'Freon', 'Bocor air'],
   },
   {
     title: 'Service Mesin Cuci',
-    description: 'Pengecekan mesin mati, tidak berputar, bocor, error, hingga perawatan tabung.',
+    description: 'Pengecekan mesin mati, tidak berputar, bocor, kode error, hingga perawatan tabung.',
     price: 'Mulai Rp 100.000',
     tags: ['Top load', 'Front load', 'Drain'],
   },
@@ -41,7 +41,7 @@ export const services = [
   },
   {
     title: 'Water Heater',
-    description: 'Pemasangan, pengecekan pemanas air, instalasi pipa, dan perawatan unit.',
+    description: 'Pemasangan, pengecekan pemanas air, instalasi pipa, dan perawatan water heater.',
     price: 'Mulai Rp 150.000',
     tags: ['Instalasi', 'Pipa', 'Safety'],
   },
@@ -54,7 +54,7 @@ export const services = [
   {
     title: 'Elektronik Rumah',
     description: 'Pengecekan elektronik rumah tangga dengan estimasi biaya yang dijelaskan di awal.',
-    price: 'Survey dulu',
+    price: 'Survei dulu',
     tags: ['Diagnosa', 'Estimasi', 'Rapi'],
   },
 ];
@@ -77,27 +77,27 @@ export const workSteps = [
 ];
 
 export const trustItems = [
-  ['Teknisi berpengalaman', 'Pengerjaan rapi dan dijelaskan sebelum mulai.'],
+  ['Teknisi berpengalaman', 'Pengerjaan dijelaskan sejak awal dan dilakukan dengan rapi.'],
   ['Garansi 30 hari', 'Garansi layanan untuk pekerjaan yang sudah selesai.'],
-  ['Harga transparan', 'Estimasi disampaikan sebelum teknisi mengerjakan.'],
-  ['Respon cepat', 'Booking dan konfirmasi langsung lewat WhatsApp.'],
+  ['Estimasi transparan', 'Biaya awal disampaikan sebelum teknisi mulai mengerjakan.'],
+  ['Respon cepat', 'Pesan jadwal dan konfirmasi langsung lewat WhatsApp.'],
 ];
 
 export const gallery = [
   {
     title: 'Perawatan unit AC',
     text: 'Pembersihan dan pengecekan performa pendinginan untuk pemakaian harian.',
-    image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=82',
+    image: '/images/service-ac.jpg',
   },
   {
     title: 'Pengecekan kelistrikan',
-    text: 'Diagnosa dilakukan sebelum rekomendasi perbaikan agar biaya lebih jelas.',
-    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=82',
+    text: 'Pengecekan dilakukan sebelum rekomendasi perbaikan agar biaya lebih jelas.',
+    image: '/images/electric-check.jpg',
   },
   {
     title: 'Instalasi rapi',
     text: 'Pemasangan dan perbaikan dibuat bersih agar aman dipakai jangka panjang.',
-    image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=82',
+    image: '/images/installation.jpg',
   },
 ];
 

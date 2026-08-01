@@ -7,12 +7,7 @@
     "preview": "astro preview --host 127.0.0.1"
   },
   "dependencies": {
-    "@astrojs/react": "latest",
-    "astro": "latest",
-    "framer-motion": "latest",
-    "lucide-react": "latest",
-    "react": "latest",
-    "react-dom": "latest"
+    "astro": "latest"
   },
   "devDependencies": {
     "@tailwindcss/vite": "latest",
