@@ -2,7 +2,7 @@
 
 A responsive service website for **Tunggal Jaya Tehnik**, designed to help customers explore home-appliance services, understand pricing, and send a structured booking request through WhatsApp.
 
-**[Visit live website](https://ac-service-website-one.vercel.app/)** · [Developer portfolio](https://portfolio-naja-andika.vercel.app/)
+**[Visit live website](https://ac-service-website-one.vercel.app/)** · [Developer portfolio](https://www.najaandika.my.id/)
 
 ![Actual homepage of the AC and electronics service website](docs/preview.webp)
 
